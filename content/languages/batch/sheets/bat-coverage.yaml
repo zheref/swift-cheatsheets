@@ -154,6 +154,18 @@ cards:
         - no counterpart
         - —
         - The Swift workflow depends on an Xcode project and its build tooling.
+      - - Release engineering
+        - no counterpart
+        - —
+        - The Swift sheet follows an iOS release through TestFlight, App Review and phased rollout.
+      - - CI/CD for iOS
+        - no counterpart
+        - —
+        - Scripts can run pipeline steps. This catalog does not cover iOS signing or App Store promotion.
+      - - Build configuration
+        - no counterpart
+        - —
+        - Xcode schemes, archive export options and dSYM matching belong to the iOS build toolchain.
       - - Algorithmic Patterns & Complexity
         - equivalent
         - One-pass algorithms
@@ -186,3 +198,7 @@ cards:
         - no counterpart
         - —
         - This interview project builds an iOS application with SwiftUI.
+      - - Project Osprey
+        - no counterpart
+        - —
+        - This exercise combines Xcode, TestFlight and App Store Connect to release an iOS app.
