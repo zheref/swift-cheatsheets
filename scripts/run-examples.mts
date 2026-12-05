@@ -508,6 +508,13 @@ export function csharpRunner(env: NodeJS.ProcessEnv = process.env, root?: string
 
 type TerminalLanguage = "powershell" | "batch" | "shell";
 
+/** Batch uses Windows PowerShell for JSON parsing, alongside the tools in System32. */
+export function windowsScriptPath(cmd: string | null): string {
+  if (!cmd) return "";
+  const system32 = path.win32.dirname(cmd);
+  return [system32, path.win32.join(system32, "WindowsPowerShell", "v1.0")].join(path.win32.delimiter);
+}
+
 /** Run the exact script in a fresh directory. The macOS catalog also uses Apple utilities. */
 export function terminalRunner(language: TerminalLanguage, env: NodeJS.ProcessEnv = process.env): Runner {
   const windows = process.platform === "win32";
@@ -530,7 +537,7 @@ export function terminalRunner(language: TerminalLanguage, env: NodeJS.ProcessEn
     const clean = snippetEnv(env, dir);
     if (windows) {
       Object.assign(clean, { TEMP: dir, TMP: dir, USERPROFILE: dir, SystemRoot: systemRoot, ComSpec: cmd ?? undefined });
-      clean.PATH = cmd ? path.dirname(cmd) : "";
+      clean.PATH = windowsScriptPath(cmd);
     } else {
       clean.PATH = "/usr/bin:/bin:/usr/sbin:/sbin";
     }

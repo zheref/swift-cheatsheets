@@ -27,6 +27,7 @@ import {
   snippetEnv,
   terminalRunner,
   typescriptRunner,
+  windowsScriptPath,
 } from "../scripts/run-examples.mts";
 import { validation } from "../src/content/schema";
 import { ROOT } from "./helpers";
@@ -173,6 +174,13 @@ describe("finding toolchains", () => {
     expect(findExecutable([path.join(bin, "absent"), "tool"], { PATH: bin })).toBe(tool);
     expect(findExecutable([undefined, tool], { PATH: "" })).toBe(tool);
     expect(findExecutable(["tool"], { PATH: "" })).toBeNull();
+  });
+
+  it("limits Windows script lookup to system tools and the JSON parser used by bat-serialization", () => {
+    expect(windowsScriptPath("D:\\Windows\\System32\\cmd.exe")).toBe(
+      "D:\\Windows\\System32;D:\\Windows\\System32\\WindowsPowerShell\\v1.0",
+    );
+    expect(windowsScriptPath(null)).toBe("");
   });
 
   it("uses one resolved PowerShell executable and a clean scratch environment for probe and scripts", async () => {
